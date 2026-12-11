@@ -10,7 +10,10 @@ namespace ASSIGNMENT_05_OOP
         {
         }
 
-        public override decimal EstimatedCost => throw new NotImplementedException();
+        public override decimal EstimatedCost
+        {
+            get { return DeliveryFee + (Weight * 5m); }
+        }
 
         public override void PrintShipment()
         {

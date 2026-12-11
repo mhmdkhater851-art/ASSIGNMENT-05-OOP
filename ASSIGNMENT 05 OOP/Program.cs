@@ -98,7 +98,7 @@
 
             #region Object Copying
             // 1. Reference Assignment
-            Shipment shipment1 = new StandardShipment("SH-123", "IDEAPAD", 24, 22, new DeliveryAddress("Cairo", "6", 9));
+            //Shipment shipment1 = new StandardShipment("SH-123", "IDEAPAD", 24, 22, new DeliveryAddress("Cairo", "6", 9));
             //Shipment shipment2 = shipment1;
             //Console.WriteLine($"Original Shipment : {shipment1.Description}");
             //Console.WriteLine($"Assigned Shipment : {shipment2.Description}");
@@ -146,6 +146,120 @@
             //DeliveryUtilities.PrintSeparator();
             #endregion
 
+            #region Main() Checklist & Expected Output
+
+            // Create the three core shipments used throughout this section
+            Shipment shipment1 = new StandardShipment("SH001", "Laptop", 3, 80, new DeliveryAddress("Cairo", "Tahrir", 15));
+            Shipment shipment2Obj = new ExpressShipment("SH002", "Mobile Phone", 2, 60, new DeliveryAddress("Giza", "Haram", 10), 30);
+            Shipment shipment3Obj = new InternationalShipment("SH003", "Television", 8, 120, new DeliveryAddress("Alex", "Corniche", 5), "Germany", 100);
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Smart Delivery Management System");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Console.WriteLine();
+            Console.WriteLine("Shipment System Initialized");
+            Console.WriteLine();
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Creating Shipments...");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Standard Shipment Created");
+            Console.WriteLine("Express Shipment Created");
+            Console.WriteLine("International Shipment Created");
+            Console.WriteLine();
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Object Copying");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            Shipment shipment2 = shipment1;
+            Console.WriteLine($"Original Shipment : {shipment1.TrackingCode}");
+            Console.WriteLine($"Assigned Shipment : {shipment2.TrackingCode}");
+
+            Console.WriteLine();
+            Console.WriteLine($"Same Object : {ReferenceEquals(shipment1, shipment2)}");
+
+            Console.WriteLine();
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Shallow Copy");
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine();
+            Shipment shallowCopy = shipment1.ShallowCopy();
+            
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
+            shallowCopy.Destination.City = "Giza";
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, shallowCopy.Destination)}");
+            Console.WriteLine();
+
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Deep Copy");
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine();
+            Shipment deepCopy = shipment1.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine("Changing copied shipment address...");
+            Console.WriteLine();
+            deepCopy.Destination.City = "Alexandria";
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            Console.WriteLine();
+            Console.WriteLine($"Same DeliveryAddress Object : {ReferenceEquals(shipment1.Destination, deepCopy.Destination)}");
+            Console.WriteLine();
+
+            shipment2Obj.UpdateTrackingStatus("Out For Delivery");
+            shipment3Obj.UpdateTrackingStatus("Delivered");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Extension Methods");
+            DeliveryUtilities.PrintSeparator();
+
+            Console.WriteLine(shipment1.GetSummary());
+            Console.WriteLine(shipment2Obj.GetSummary());
+            Console.WriteLine(shipment3Obj.GetSummary());
+
+            Console.WriteLine($"SH001 Is Delivered : {shipment1.IsDelivered()}");
+            Console.WriteLine($"SH002 Is Delivered : {shipment2Obj.IsDelivered()}");
+            Console.WriteLine($"SH003 Is Delivered : {shipment3Obj.IsDelivered()}");
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Tracking Status");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+            shipment2Obj.UpdateTrackingStatus("Out For Delivery");
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Static Utilities");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine("Delivery Center");
+            Console.WriteLine("------------------------------------------");
+            Console.WriteLine();
+
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Partial Method");
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine();
+
+            shipment3Obj.UpdateTrackingStatus("Delivered");
+
+            Console.WriteLine();
+            DeliveryUtilities.PrintSeparator();
+            Console.WriteLine("Assignment Completed");
+            DeliveryUtilities.PrintSeparator();
+            #endregion
 
         }
     }
