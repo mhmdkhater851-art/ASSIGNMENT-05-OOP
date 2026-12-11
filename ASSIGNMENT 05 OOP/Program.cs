@@ -125,16 +125,20 @@
             #endregion
 
             #region Deep Copy
-            Shipment deepCopy = shipment1.DeepCopy();
-            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
-            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            //Shipment deepCopy = shipment1.DeepCopy();
+            //Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            //Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
 
-            deepCopy.Destination = new DeliveryAddress("Giza", deepCopy.Destination.Street, deepCopy.Destination.BuildingNumber);
-            Console.WriteLine("After Changing :");
-            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
-            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+            //deepCopy.Destination = new DeliveryAddress("Giza", deepCopy.Destination.Street, deepCopy.Destination.BuildingNumber);
+            //Console.WriteLine("After Changing :");
+            //Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            //Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
             #endregion
 
+            #region Static Method
+
+            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            #endregion
 
         }
     }

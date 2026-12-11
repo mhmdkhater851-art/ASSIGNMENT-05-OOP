@@ -11,6 +11,7 @@ namespace ASSIGNMENT_05_OOP
         private decimal weight;
         private decimal deliveryFee;
         private DeliveryAddress destination;
+        public static int TotalShipmentsCreated;
 
 
         #region CTOR
@@ -29,7 +30,13 @@ namespace ASSIGNMENT_05_OOP
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            TotalShipmentsCreated++;
 
+        }
+        static Shipment()
+        {
+            TotalShipmentsCreated = 0;
+            Console.WriteLine("Shipment System Initialized");
         }
         #endregion
 
@@ -135,6 +142,11 @@ namespace ASSIGNMENT_05_OOP
         }
 
         public abstract Shipment DeepCopy();
+
+        public static int GetTotalShipmentsCreated()
+        {
+            return TotalShipmentsCreated;
+        }
         #endregion
     }
 }
