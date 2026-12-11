@@ -141,10 +141,12 @@
             #endregion
 
             #region Static Class
-            DeliveryUtilities.PrintSeparator();
-            DeliveryUtilities.PrintSystemTitle("Delivery Center");
-            DeliveryUtilities.PrintSeparator();
+            //DeliveryUtilities.PrintSeparator();
+            //DeliveryUtilities.PrintSystemTitle("Delivery Center");
+            //DeliveryUtilities.PrintSeparator();
             #endregion
+
+
         }
     }
 }
