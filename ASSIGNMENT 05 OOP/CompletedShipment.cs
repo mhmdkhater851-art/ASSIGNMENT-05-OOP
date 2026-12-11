@@ -16,5 +16,9 @@ namespace ASSIGNMENT_05_OOP
         {
             throw new NotImplementedException();
         }
+        public override Shipment CopyShipment()
+        {
+            return new CompletedShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
+        }
     }
 }

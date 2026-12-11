@@ -28,7 +28,10 @@ namespace ASSIGNMENT_05_OOP
             Console.WriteLine("\n-----------------------------------------------\n");
         }
 
-
+        public override Shipment CopyShipment()
+        {
+            return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
+        }
 
         public string GetTrackingStatus()
         {

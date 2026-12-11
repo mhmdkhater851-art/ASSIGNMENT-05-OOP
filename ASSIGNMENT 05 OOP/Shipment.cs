@@ -126,6 +126,8 @@ namespace ASSIGNMENT_05_OOP
                 Weight = newWeight + packingWeight;
             return weight;
         }
+
+        public abstract Shipment CopyShipment();
         #endregion
     }
 }

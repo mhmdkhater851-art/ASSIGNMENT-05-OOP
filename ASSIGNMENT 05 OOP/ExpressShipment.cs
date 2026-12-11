@@ -62,5 +62,10 @@ namespace ASSIGNMENT_05_OOP
             return 0m;
         }
 
+        public override Shipment CopyShipment()
+        {
+            return new ExpressShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination, this.extraFee);
+        }
+
     }
 }

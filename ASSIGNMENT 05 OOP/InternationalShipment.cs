@@ -82,5 +82,9 @@ namespace ASSIGNMENT_05_OOP
             return 0m;
         }
 
+        public override Shipment CopyShipment()
+        {
+            return new InternationalShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination, this.DestinationCountry, this.CustomsFee);
+        }
     }
 }
