@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ASSIGNMENT_05_OOP
 {
-    internal abstract class Shipment
+    public abstract partial class Shipment : ITrackable
     {
         private string? trackingCode;
         private string? description;
@@ -22,6 +22,7 @@ namespace ASSIGNMENT_05_OOP
             Weight = 1;
             DeliveryFee = 50;
             destination = default;
+            trackingStatus = "Ready";
         }
         public Shipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination)
         {
@@ -30,6 +31,7 @@ namespace ASSIGNMENT_05_OOP
             Weight = weight;
             DeliveryFee = deliveryFee;
             Destination = destination;
+            trackingStatus = "Ready";
             TotalShipmentsCreated++;
 
         }

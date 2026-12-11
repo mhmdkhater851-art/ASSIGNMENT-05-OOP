@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ASSIGNMENT_05_OOP
 {
-    internal class InternationalShipment : Shipment, ITrackable, IInsurable
+    internal class InternationalShipment : Shipment, IInsurable
     {
         private string? destinationcountry;
         private decimal customsfee;
@@ -63,14 +63,6 @@ namespace ASSIGNMENT_05_OOP
         public virtual void GenerateCustomsReport()
         {
             Console.WriteLine($"Customs Report for {DestinationCountry}: Fee = {CustomsFee} EGP");
-        }
-        public string GetTrackingStatus()
-        {
-            if (TrackingCode != null)
-            {
-                return $"Shipment {TrackingCode}has been Delivered.";
-            }
-            return "No Shipment";
         }
 
         public decimal CalculateInsurance()

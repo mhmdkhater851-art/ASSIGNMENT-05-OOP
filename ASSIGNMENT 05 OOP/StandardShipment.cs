@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ASSIGNMENT_05_OOP
 {
-    internal class StandardShipment : Shipment, ITrackable, IInsurable
+    internal class StandardShipment : Shipment, IInsurable
     {
         public StandardShipment(string? trackingCode) : base(trackingCode)
         {
@@ -36,14 +36,6 @@ namespace ASSIGNMENT_05_OOP
         {
             DeliveryAddress newAddress = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
             return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, newAddress);
-        }
-        public string GetTrackingStatus()
-        {
-            if (TrackingCode != null)
-            {
-                return $"Shipment {TrackingCode} is Ready.";
-            }
-            return "No Shipment";
         }
 
         public decimal CalculateInsurance()

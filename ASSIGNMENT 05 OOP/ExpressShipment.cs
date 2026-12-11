@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ASSIGNMENT_05_OOP
 {
-    internal class ExpressShipment : Shipment, ITrackable, IInsurable
+    internal class ExpressShipment : Shipment, IInsurable
     {
         private decimal extraFee;
         public ExpressShipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination, decimal extraFee) : base(trackingCode, description, weight, deliveryFee, destination)
@@ -42,15 +42,6 @@ namespace ASSIGNMENT_05_OOP
             Console.WriteLine($"---Tracking Code: {TrackingCode} \n Description: {Description} \n Weight: {Weight} \n KG Delivery Fee: {DeliveryFee} \n EGP Destination: {Destination.GetFullAddress()} \n Estimated Cost: {EstimatedCost} EGP");
             Console.WriteLine($" ExtraFee: {ExtraFee}");
             Console.WriteLine("\n-----------------------------------------------\n");
-        }
-
-        public string GetTrackingStatus()
-        {
-            if (TrackingCode != null)
-            {
-                return $"Shipment {TrackingCode} is Out for Delivery.";
-            }
-            return "No Shipment";
         }
 
         public decimal CalculateInsurance()
