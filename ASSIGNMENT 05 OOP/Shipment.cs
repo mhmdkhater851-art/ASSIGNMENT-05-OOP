@@ -128,6 +128,11 @@ namespace ASSIGNMENT_05_OOP
         }
 
         public abstract Shipment CopyShipment();
+
+        public Shipment ShallowCopy()
+        {
+            return (Shipment)this.MemberwiseClone();
+        }
         #endregion
     }
 }

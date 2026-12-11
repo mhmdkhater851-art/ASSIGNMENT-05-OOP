@@ -99,19 +99,32 @@
             #region Object Copying
             // 1. Reference Assignment
             Shipment shipment1 = new StandardShipment("SH-123", "IDEAPAD", 24, 22, new DeliveryAddress("Cairo", "6", 9));
-            Shipment shipment2 = shipment1;
-            Console.WriteLine($"Original Shipment : {shipment1.Description}");
-            Console.WriteLine($"Assigned Shipment : {shipment2.Description}");
-            shipment2.Description = "phone";
-            Console.WriteLine("After Changing :");
-            Console.WriteLine($"Original Shipment : {shipment1.Description}");
-            Console.WriteLine($"Assigned Shipment : {shipment2.Description}");
+            //Shipment shipment2 = shipment1;
+            //Console.WriteLine($"Original Shipment : {shipment1.Description}");
+            //Console.WriteLine($"Assigned Shipment : {shipment2.Description}");
+            //shipment2.Description = "phone";
+            //Console.WriteLine("After Changing :");
+            //Console.WriteLine($"Original Shipment : {shipment1.Description}");
+            //Console.WriteLine($"Assigned Shipment : {shipment2.Description}");
 
-            Shipment shipment3 = shipment1.CopyShipment();
-            shipment3.Description = "PC";
-            Console.WriteLine($"Copied Shipment : {shipment3.Description}");
-            Console.WriteLine($"Original Shipment : {shipment1.Description}");
+            //Shipment shipment3 = shipment1.CopyShipment();
+            //shipment3.Description = "PC";
+            //Console.WriteLine($"Copied Shipment : {shipment3.Description}");
+            //Console.WriteLine($"Original Shipment : {shipment1.Description}");
             #endregion
+
+            #region Shallow Copy
+            Shipment shallowCopy = shipment1.ShallowCopy();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+
+            shallowCopy.Destination.City = "Giza";
+            Console.WriteLine("After Changing :");
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            #endregion
+
+
         }
     }
 }
