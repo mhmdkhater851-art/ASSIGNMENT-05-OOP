@@ -114,14 +114,25 @@
             #endregion
 
             #region Shallow Copy
-            Shipment shallowCopy = shipment1.ShallowCopy();
-            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
-            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            //Shipment shallowCopy = shipment1.ShallowCopy();
+            //Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            //Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
 
-            shallowCopy.Destination.City = "Giza";
+            //shallowCopy.Destination.City = "Giza";
+            //Console.WriteLine("After Changing :");
+            //Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            //Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            #endregion
+
+            #region Deep Copy
+            Shipment deepCopy = shipment1.DeepCopy();
+            Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
+
+            deepCopy.Destination = new DeliveryAddress("Giza", deepCopy.Destination.Street, deepCopy.Destination.BuildingNumber);
             Console.WriteLine("After Changing :");
             Console.WriteLine($"Original Shipment Address : {shipment1.Destination.City}");
-            Console.WriteLine($"Copied Shipment Address : {shallowCopy.Destination.City}");
+            Console.WriteLine($"Copied Shipment Address : {deepCopy.Destination.City}");
             #endregion
 
 

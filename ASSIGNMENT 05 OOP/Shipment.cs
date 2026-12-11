@@ -133,6 +133,8 @@ namespace ASSIGNMENT_05_OOP
         {
             return (Shipment)this.MemberwiseClone();
         }
+
+        public abstract Shipment DeepCopy();
         #endregion
     }
 }

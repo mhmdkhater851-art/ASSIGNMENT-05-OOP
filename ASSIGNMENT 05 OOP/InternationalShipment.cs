@@ -86,5 +86,11 @@ namespace ASSIGNMENT_05_OOP
         {
             return new InternationalShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination, this.DestinationCountry, this.CustomsFee);
         }
+
+        public override Shipment DeepCopy()
+        {
+            DeliveryAddress newAddress = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+            return new InternationalShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, newAddress, this.DestinationCountry, this.CustomsFee);
+        }
     }
 }

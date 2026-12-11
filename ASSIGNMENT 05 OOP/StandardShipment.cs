@@ -32,7 +32,11 @@ namespace ASSIGNMENT_05_OOP
         {
             return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
         }
-
+        public override Shipment DeepCopy()
+        {
+            DeliveryAddress newAddress = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+            return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, newAddress);
+        }
         public string GetTrackingStatus()
         {
             if (TrackingCode != null)
