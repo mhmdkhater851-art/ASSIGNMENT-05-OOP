@@ -95,6 +95,7 @@
             // if a void partial method has no implementation the compiler simply removes it and any calls to it - no error happens
             // but a partial method with a return type must have an implementation ==> it's a compile-time error
             #endregion
+
         }
     }
 }
