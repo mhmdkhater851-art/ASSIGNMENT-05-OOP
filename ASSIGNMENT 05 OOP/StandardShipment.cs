@@ -1,0 +1,52 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ASSIGNMENT_05_OOP
+{
+    internal class StandardShipment : Shipment, IInsurable
+    {
+        public StandardShipment(string? trackingCode) : base(trackingCode)
+        {
+
+        }
+        public StandardShipment(string? trackingCode, string? description, decimal weight, decimal deliveryFee, DeliveryAddress destination) : base(trackingCode, description, weight, deliveryFee, destination)
+        {
+
+        }
+
+        public override decimal EstimatedCost
+        {
+            get { return DeliveryFee + (Weight * 5); }
+        }
+
+
+        public override void PrintShipment()
+        {
+            Console.WriteLine("\n StandardShipment \n");
+            Console.WriteLine($"---Tracking Code: {TrackingCode} \n Description: {Description} \n Weight: {Weight} \n KG Delivery Fee: {DeliveryFee} \n EGP Destination: {Destination.GetFullAddress()} \n Estimated Cost: {EstimatedCost} EGP");
+            Console.WriteLine("\n-----------------------------------------------\n");
+        }
+
+        public override Shipment CopyShipment()
+        {
+            return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, this.Destination);
+        }
+        public override Shipment DeepCopy()
+        {
+            DeliveryAddress newAddress = new DeliveryAddress(this.Destination.City, this.Destination.Street, this.Destination.BuildingNumber);
+            return new StandardShipment(this.TrackingCode, this.Description, this.Weight, this.DeliveryFee, newAddress);
+        }
+
+        public decimal CalculateInsurance()
+        {
+            if (TrackingCode != null)
+            {
+                return EstimatedCost * 0.05m;
+            }
+            return 0m;
+        }
+
+
+    }
+}
