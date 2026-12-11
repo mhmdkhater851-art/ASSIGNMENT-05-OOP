@@ -20,6 +20,23 @@
             // Copying the object means creating an independent object in memory and copying the field values from the original into it
             // The two objects now have separate identities --> changing one does not affect the other
             #endregion
+
+            #region Q02
+            // a) What is a Shallow Copy?
+            // Shallow Copy means  create a new object and copies all value type fields -- for reference type fields only the references are copied
+
+            // b) What is a Deep Copy?
+            //  A deep copy creates a new object and copies all nested objects -- the original and the copy are completely independent
+
+            // c) What happens to reference-type members when a Shallow Copy is created?
+            // for reference type members only the references are copied
+
+            // d) What happens to reference-type members when a Deep Copy is created?
+            // for reference type members new independent copies of the nested objects are created
+
+            // e) Give one situation where Deep Copy would be safer than Shallow Copy
+            // when the copied object needs to modify its nested object without accidentally affecting the original data
+            #endregion
         }
     }
 }
