@@ -74,6 +74,27 @@
             // no, an extension method cannot access private members
             // it's just a static method that only works with accessible members of the type
             #endregion
+
+            #region Q05
+            // Partial Classes and Partial Methods
+
+            // a) What is a Partial Class?
+            // a partial class allows you to split the definition of a class into multiple files
+            // all parts are combined by the compiler into a single class
+
+            // b) Why would a developer split one class into multiple files?
+            // To organize large classes across multiple fiels
+            // to separate auto generated code from custom code
+            // this makes the code easier to read, maintain, and work on with other developers without conflicts
+
+            // c) What is a Partial Method? 
+            // a partial method is a method declaration without an implementation in the class
+            // it can be optionally implemented in another part
+
+            // d) What happens if a declared partial method has no implementation?
+            // if a void partial method has no implementation the compiler simply removes it and any calls to it - no error happens
+            // but a partial method with a return type must have an implementation ==> it's a compile-time error
+            #endregion
         }
     }
 }
