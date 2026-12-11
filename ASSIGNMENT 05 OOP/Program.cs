@@ -37,6 +37,26 @@
             // e) Give one situation where Deep Copy would be safer than Shallow Copy
             // when the copied object needs to modify its nested object without accidentally affecting the original data
             #endregion
+
+            #region Q03
+            // Static Members
+            // a) What is a static field, and how is it different from an instance field?
+            // static field belongs to the class not to any instance (object) --> this is the different
+            // and there is only one copy of a static field shared by all objects
+
+            // b) What is a static method? Can a static method directly access instance members?
+            // a static method belongs to the class itself not to any object instance
+            // it's called using the class name without creating an object
+            // No, it can't directly access instance members because there is no object for it to work with
+
+            // c) What is a static constructor, and when is it executed?
+            // The static constructor has no access modifier and cannot be called ==> the call is made by the CLR the first time we use the class
+            // and Its primary and ultimate fuction is  ==> Intialize static Attributes
+
+            // d) What is a static class? Can you create an object from a static class?
+            // a static class is a class that cannot be instantiated and contains only static members
+            // no, you cannot create an object from a static class
+            #endregion
         }
     }
 }
