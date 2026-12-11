@@ -137,9 +137,14 @@
 
             #region Static Method
 
-            Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
+            //Console.WriteLine($"Total Shipments Created : {Shipment.GetTotalShipmentsCreated()}");
             #endregion
 
+            #region Static Class
+            DeliveryUtilities.PrintSeparator();
+            DeliveryUtilities.PrintSystemTitle("Delivery Center");
+            DeliveryUtilities.PrintSeparator();
+            #endregion
         }
     }
 }
